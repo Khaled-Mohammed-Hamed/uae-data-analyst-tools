@@ -1,0 +1,24 @@
+table Tool
+
+	column Tool
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tool
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Type
+
+	column WorldShare
+		dataType: double
+		summarizeBy: none
+		sourceColumn: WorldShare
+
+	partition Tool = m
+		mode: import
+		source =
+				let
+				        Named = Table.RenameColumns(fnRead("tool.csv"), {{"tool", "Tool"}, {"type", "Type"}, {"world_share", "WorldShare"}})
+				    in
+				        Table.TransformColumnTypes(Named, {{"Tool", type text}, {"Type", type text}, {"WorldShare", type number}}, "en-US")

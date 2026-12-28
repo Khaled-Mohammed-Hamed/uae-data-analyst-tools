@@ -1,0 +1,6 @@
+expression FolderPath =
+		"D:\Data Analysis\GitHub\uae-data-analyst-tools\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+expression fnRead =
+		(file as text) as table =>
+		    Table.PromoteHeaders(Csv.Document(File.Contents(FolderPath & "\" & file), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])

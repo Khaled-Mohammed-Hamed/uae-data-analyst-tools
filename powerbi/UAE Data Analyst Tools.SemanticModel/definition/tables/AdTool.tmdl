@@ -1,0 +1,19 @@
+table AdTool
+
+	column AdID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: AdID
+
+	column Tool
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tool
+
+	partition AdTool = m
+		mode: import
+		source =
+				let
+				        Named = Table.RenameColumns(fnRead("ad_tool.csv"), {{"job_id", "AdID"}, {"tool", "Tool"}})
+				    in
+				        Table.TransformColumnTypes(Named, {{"AdID", Int64.Type}, {"Tool", type text}})

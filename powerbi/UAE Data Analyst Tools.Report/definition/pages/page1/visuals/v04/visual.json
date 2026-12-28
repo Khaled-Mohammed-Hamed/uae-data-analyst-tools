@@ -1,0 +1,134 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1v04",
+  "position": {
+    "x": 12,
+    "y": 72,
+    "z": 4000,
+    "width": 1256,
+    "height": 96,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ad"
+                    }
+                  },
+                  "Property": "Ads"
+                }
+              },
+              "queryRef": "Ad.Ads",
+              "nativeQueryRef": "Ads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ad"
+                    }
+                  },
+                  "Property": "Covered Ads"
+                }
+              },
+              "queryRef": "Ad.Covered Ads",
+              "nativeQueryRef": "Covered Ads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ad"
+                    }
+                  },
+                  "Property": "Covered now"
+                }
+              },
+              "queryRef": "Ad.Covered now",
+              "nativeQueryRef": "Covered now"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ad"
+                    }
+                  },
+                  "Property": "Best next tool"
+                }
+              },
+              "queryRef": "Ad.Best next tool",
+              "nativeQueryRef": "Best next tool"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ad"
+                    }
+                  },
+                  "Property": "Covered with it"
+                }
+              },
+              "queryRef": "Ad.Covered with it",
+              "nativeQueryRef": "Covered with it"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

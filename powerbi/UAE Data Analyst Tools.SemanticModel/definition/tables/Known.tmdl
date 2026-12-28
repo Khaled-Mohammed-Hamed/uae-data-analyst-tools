@@ -1,0 +1,11 @@
+table Known
+
+	column 'Tools I know'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tools I know
+
+	partition Known = m
+		mode: import
+		source =
+				Table.RenameColumns(Table.SelectColumns(Tool, {"Tool"}), {{"Tool", "Tools I know"}})

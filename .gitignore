@@ -1,0 +1,10 @@
+# data and private things stay on the PC
+raw/
+private/
+*.bak
+.env*
+_key.json
+**/.pbi/
+.ipynb_checkpoints/
+__pycache__/
+~$*

@@ -1,0 +1,7 @@
+relationship 58182c71-db1d-543f-b4e4-b163565823ee
+	fromColumn: AdTool.AdID
+	toColumn: Ad.AdID
+
+relationship 0eb98cf9-9744-5703-a5f3-bbfa55594455
+	fromColumn: AdTool.Tool
+	toColumn: Tool.Tool

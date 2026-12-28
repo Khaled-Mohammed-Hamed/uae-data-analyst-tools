@@ -1,0 +1,92 @@
+table Ad
+
+	measure Ads =
+			COUNTROWS(Ad)
+		formatString: #,0
+
+	measure 'Ads Asking' =
+			DISTINCTCOUNT(AdTool[AdID])
+		formatString: #,0
+
+	measure Share =
+			DIVIDE([Ads Asking], [Ads])
+		formatString: 0.0%
+
+	measure 'Tool Rank' =
+			RANKX(ALL(Tool), CALCULATE([Ads Asking], ALL(Ad)))
+		formatString: 0
+
+	measure UAE =
+			IF([Tool Rank] <= 10, [Share])
+		formatString: 0%
+
+	measure World =
+			IF([Tool Rank] <= 10, SUM(Tool[WorldShare]))
+		formatString: 0%
+
+	measure Dubai =
+			CALCULATE([UAE], Ad[Emirate] = "Dubai")
+		formatString: 0%
+
+	measure 'Abu Dhabi' =
+			CALCULATE([UAE], Ad[Emirate] = "Abu Dhabi")
+		formatString: 0%
+
+	measure 'Is Known' =
+			IF(SELECTEDVALUE(Tool[Tool]) IN VALUES(Known[Tools I know]), 1, 0)
+		formatString: 0
+
+	measure 'Covered Ads' =
+			VAR known = FILTER(ALL(Tool[Tool]), [Is Known] = 1)
+			RETURN
+			    COUNTROWS(FILTER(Ad, CALCULATE(COUNTROWS(AdTool), known) = Ad[Tools])) + 0
+		formatString: #,0
+
+	measure 'Covered now' =
+			DIVIDE([Covered Ads], [Ads])
+		formatString: 0.0%
+
+	measure 'Ads Opened' =
+			VAR known = FILTER(ALL(Tool[Tool]), [Is Known] = 1)
+			VAR oneShort = FILTER(Ad, Ad[Tools] - CALCULATE(COUNTROWS(AdTool), known) = 1)
+			VAR n = CALCULATE(COUNTROWS(AdTool), oneShort)
+			RETURN
+			    IF([Is Known] = 0 && n >= 0.01 * [Ads], n)
+		formatString: #,0
+
+	measure 'Best next tool' =
+			VAR known = FILTER(ALL(Tool[Tool]), [Is Known] = 1)
+			VAR oneShort = FILTER(Ad, Ad[Tools] - CALCULATE(COUNTROWS(AdTool), known) = 1)
+			VAR best = TOPN(1, ADDCOLUMNS(FILTER(ALL(Tool[Tool]), [Is Known] = 0), "@n", CALCULATE(COUNTROWS(AdTool), oneShort)), [@n], DESC, Tool[Tool], ASC)
+			RETURN
+			    IF(MAXX(best, [@n]) > 0, MAXX(best, Tool[Tool]), "none")
+
+	measure 'Covered with it' =
+			DIVIDE([Covered Ads] + MAXX(ALL(Tool[Tool]), [Ads Opened]), [Ads])
+		formatString: 0.0%
+
+	measure 'Bar Color' =
+			IF(NOT ISBLANK([Ads Opened]), IF(SELECTEDVALUE(Tool[Tool]) = [Best next tool], "#2f6690", "#b9c4ce"))
+
+	column AdID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: AdID
+
+	column Emirate
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Emirate
+
+	column Tools
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Tools
+
+	partition Ad = m
+		mode: import
+		source =
+				let
+				        Named = Table.RenameColumns(fnRead("ad.csv"), {{"job_id", "AdID"}, {"emirate", "Emirate"}, {"tools", "Tools"}})
+				    in
+				        Table.TransformColumnTypes(Named, {{"AdID", Int64.Type}, {"Emirate", type text}, {"Tools", Int64.Type}})
